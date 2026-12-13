@@ -1,0 +1,17 @@
+{
+  "name": "StackEdge: Poker Trainer",
+  "short_name": "StackEdge",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#071135",
+  "theme_color": "#071135",
+  "icons": [
+    {
+      "src": "Assets/app-icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
