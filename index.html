@@ -376,18 +376,18 @@
 
   /* ADAPTIVE TABLE SEATING: Uses % anchoring so it scales cleanly on iPads and Laptops */
   .seat-pos-0 { bottom: -14%; left: 40%; transform: translateX(-50%); } /* HERO */
-  .seat-pos-1 { bottom: 12%; left: -7%; }    /* Bottom-Left */
-  .seat-pos-2 { top: 12%; left: -7%; }       /* Top-Left */
+  .seat-pos-1 { bottom: 12%; left: -2%; }    /* Bottom-Left */
+  .seat-pos-2 { top: 12%; left: -2%; }       /* Top-Left */
   .seat-pos-3 { top: -14%; left: 20%; }      /* Top-Center Left */
   .seat-pos-4 { top: -14%; right: 20%; }     /* Top-Center Right */
-  .seat-pos-5 { bottom: 12%; right: -7%; }   /* Bottom-Right */
+  .seat-pos-5 { bottom: 12%; right: -2%; }   /* Bottom-Right */
 
   @media (max-width: 1024px) {
     /* iPad & Smaller Laptops Focus */
     .oval-felt { width: 85vw; height: 50vh; border-width: 12px; }
-    .seat-pos-1 { left: -4%; }
-    .seat-pos-2 { left: -4%; }
-    .seat-pos-5 { right: -4%; }
+    .seat-pos-1 { left: -1%; }
+    .seat-pos-2 { left: -1%; }
+    .seat-pos-5 { right: -1%; }
   }
   @media (max-width: 720px) {
     .oval-felt { width: 88vw; height: 45vh; }
@@ -637,7 +637,7 @@
     z-index: 55;
   }
 
-  .seat-pos-0 .chip-bet-pill { top: -26px; left: 50%; transform: translateX(-50%); }
+  .seat-pos-0 .chip-bet-pill { top: -38px; left: 50%; transform: translateX(-50%); }
   .seat-pos-1 .chip-bet-pill { top: 10px; right: -56px; }
   .seat-pos-2 .chip-bet-pill { bottom: 10px; right: -56px; }
   .seat-pos-3 .chip-bet-pill { bottom: -24px; left: 50%; transform: translateX(-50%); }
@@ -1558,11 +1558,12 @@
       transform: scale(0.82);
     }
     .seat-pos-0 { bottom: -18%; left: 38%; transform: translateX(-50%) scale(0.85); }
-    .seat-pos-1 { bottom: 6%; left: -5%; }
-    .seat-pos-2 { top: 6%; left: -5%; }
+    .seat-pos-1 { bottom: 6%; left: -1%; }
+    .seat-pos-2 { top: 6%; left: -1%; }
     .seat-pos-3 { top: -18%; left: 20%; }
     .seat-pos-4 { top: -18%; right: 20%; }
-    .seat-pos-5 { bottom: 6%; right: -5%; }
+    .seat-pos-5 { bottom: 6%; right: -1%; }
+    .seat-pos-0 .chip-bet-pill { top: -40px; }
     .wsop-bottombar {
       height: 56px;
       padding: 0 12px 6px !important;
