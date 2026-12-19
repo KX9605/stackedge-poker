@@ -1563,7 +1563,7 @@
     .seat-pos-3 { top: -18%; left: 20%; }
     .seat-pos-4 { top: -18%; right: 20%; }
     .seat-pos-5 { bottom: 6%; right: -1%; }
-    .seat-pos-0 .chip-bet-pill { top: -40px; }
+    .seat-pos-0 .chip-bet-pill { top: 4px; left: -62px; transform: none; }
     .wsop-bottombar {
       height: 56px;
       padding: 0 12px 6px !important;
@@ -2897,17 +2897,30 @@ const SoundFX = (() => {
   let masterOut = null;
   let muted = false;
   const audioCache = {};
+  const activeClips = {};
+  const lastPlayTs = {};
 
   function playCustomFile(soundKey, volume = 0.75) {
     if (muted) return true;
     const src = ASSET_MANIFEST.sounds[soundKey];
     if (!src) return false;
+    const now = performance.now();
+    if (lastPlayTs[soundKey] && (now - lastPlayTs[soundKey]) < 140) return true;
+    lastPlayTs[soundKey] = now;
     try {
       if (!audioCache[soundKey]) {
         audioCache[soundKey] = new Audio(src);
       }
-      const clip = audioCache[soundKey].cloneNode();
+      if (activeClips[soundKey]) {
+        try {
+          activeClips[soundKey].pause();
+          activeClips[soundKey].currentTime = 0;
+        } catch (_) {}
+      }
+      const clip = audioCache[soundKey];
+      clip.currentTime = 0;
       clip.volume = volume;
+      activeClips[soundKey] = clip;
       clip.play().catch(() => {});
       return true;
     } catch (e) {
