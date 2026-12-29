@@ -408,10 +408,10 @@
     box-sizing: border-box;
   }
 
-  /* Single, perfectly aligned active state (no double border) */
+  /* Single, perfectly aligned active state (yellow-to-red timer driven by JS) */
   .seat-node.active-turn .avatar-ring {
     border-color: rgba(0, 0, 0, 0.4) !important;
-    box-shadow: 0 0 18px rgba(74, 222, 128, 0.5) !important;
+    box-shadow: 0 0 14px rgba(250, 204, 21, 0.35) !important;
   }
 
   /* Circular Turn-Timer SVG locked 1:1 to outer border of both 62px and 68px avatars */
@@ -423,7 +423,7 @@
     height: calc(100% + 7px);
     pointer-events: none;
     overflow: visible;
-    z-index: 10;
+    z-index: 2;
   }
 
   .turn-timer-track {
@@ -434,7 +434,7 @@
 
   .turn-timer-progress {
     fill: none;
-    stroke: #facc15;
+    stroke: #4ade80;
     stroke-width: 3.5;
     stroke-linecap: round;
     stroke-dasharray: 202;
@@ -442,12 +442,12 @@
   }
 
   .hero-active-ring {
-    animation: heroTimerPulse 1.4s infinite ease-in-out;
+    filter: drop-shadow(0 0 5px rgba(250,204,21,0.55));
   }
 
   @keyframes heroTimerPulse {
-    0%, 100% { stroke: #facc15; filter: drop-shadow(0 0 4px rgba(250,204,21,0.75)); }
-    50% { stroke: #fde047; filter: drop-shadow(0 0 8px rgba(253,224,71,0.95)); }
+    0%, 100% { stroke: #4ade80; filter: drop-shadow(0 0 4px rgba(74,222,128,0.75)); }
+    50% { stroke: #22c55e; filter: drop-shadow(0 0 8px rgba(34,197,94,0.95)); }
   }
 
   .seat-node.is-winner .avatar-ring {
@@ -1520,9 +1520,24 @@
 @media (min-width: 1000px) { .left-sidebar { width: 64px !important; left: 8px !important; } .table-arena { padding-left: 72px !important; } }
 @media (max-width: 600px) { .shop-packs-grid { grid-template-columns: repeat(2, 1fr) !important; } }
 @media (max-height: 520px) and (orientation: landscape) {
+    html, body {
+      height: 100dvh !important;
+      max-height: 100dvh !important;
+      width: 100vw !important;
+      overflow: hidden !important;
+      overscroll-behavior: none !important;
+      touch-action: manipulation;
+    }
+    #dojo-homepage {
+      height: 100dvh !important;
+      max-height: 100dvh !important;
+      width: 100vw !important;
+      overflow: hidden !important;
+      overscroll-behavior: none !important;
+    }
     .wsop-topbar {
-      height: 36px;
-      padding: 0 10px;
+      height: 34px;
+      padding: 0 8px;
     }
     .top-left-icons {
       gap: 6px;
@@ -1542,7 +1557,8 @@
     }
     .oval-felt {
       width: 78vw;
-      height: 58vh;
+      height: 54dvh;
+      max-height: 54dvh;
       border-width: 10px;
     }
     .dealer-zone {
@@ -1565,8 +1581,8 @@
     .seat-pos-5 { bottom: 6%; right: -1%; }
     .seat-pos-0 .chip-bet-pill { top: 4px; left: -62px; transform: none; }
     .wsop-bottombar {
-      height: 56px;
-      padding: 0 12px 6px !important;
+      height: 48px;
+      padding: 0 10px 4px !important;
     }
     .wsop-btn {
       min-height: 38px;
@@ -1617,12 +1633,16 @@
   .lounge-shell {
     position: fixed;
     inset: 0;
+    width: 100vw;
+    height: 100dvh;
     background: #0b1018;
     z-index: 9990;
     display: flex;
     flex-direction: column;
     padding: 16px 20px;
     overflow-y: auto;
+    overscroll-behavior: none;
+    -webkit-overflow-scrolling: touch;
   }
 
   .lounge-hero-banner {
@@ -1942,7 +1962,7 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
   font-size: 11px;
   font-weight: 800;
 }
-.turn-timer-svg circle { stroke: #facc15; }
+.turn-timer-svg .turn-timer-progress { stroke: #facc15; }
 .blind-ribbon, .dealer-btn-disc { z-index: 30 !important; }
 /* Unified Studio Charcoal-Slate Poker Table Theme */
 body.in-table-mode { background: radial-gradient(circle at 50% 35%, #16202e 0%, #0b1018 75%) !important; }
@@ -3790,6 +3810,10 @@ const PokerEngine = (() => {
       if (currentActor.isHero && !currentActor.folded && !currentActor.allIn) {
         StateCheckpoint.save();
         WSOPTableUI.render();
+        if (typeof WSOPTableUI !== 'undefined' && WSOPTableUI.startTurnTimer) {
+          const heroTimerMs = 20000;
+          WSOPTableUI.startTurnTimer(currentActor.id, heroTimerMs);
+        }
         return;
       }
 
@@ -4780,25 +4804,29 @@ const WSOPTableUI = (() => {
     }
   }
 
+  const activeTimerTimeouts = {};
   function startTurnTimer(seatIdx, durationMs) {
     if (!durationMs || durationMs <= 0) return;
+    if (activeTimerTimeouts[seatIdx]) {
+      activeTimerTimeouts[seatIdx].forEach(id => clearTimeout(id));
+      activeTimerTimeouts[seatIdx] = [];
+    } else {
+      activeTimerTimeouts[seatIdx] = [];
+    }
     requestAnimationFrame(() => {
       const circle = document.getElementById(`timer-circle-${seatIdx}`);
       if (!circle) return;
       circle.style.transition = 'none';
       circle.style.strokeDashoffset = '0';
-      circle.style.stroke = '#4ade80';
+      circle.style.stroke = '#facc15';
       void circle.getBoundingClientRect();
-      circle.style.transition = `stroke-dashoffset ${durationMs}ms linear, stroke 0.3s ease`;
+      circle.style.transition = `stroke-dashoffset ${durationMs}ms linear, stroke 0.35s ease`;
       circle.style.strokeDashoffset = '195';
-      setTimeout(() => {
-        const c = document.getElementById(`timer-circle-${seatIdx}`);
-        if (c) c.style.stroke = '#fde047';
-      }, durationMs * 0.6);
-      setTimeout(() => {
+      const tRed = setTimeout(() => {
         const c = document.getElementById(`timer-circle-${seatIdx}`);
         if (c) c.style.stroke = '#ef4444';
-      }, durationMs * 0.85);
+      }, durationMs * 0.72);
+      activeTimerTimeouts[seatIdx].push(tRed);
     });
   }
 
