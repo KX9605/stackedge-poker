@@ -61,13 +61,20 @@
 
 ## 4. Pricing Tiers & Coin Economy
 
-### Subscription & Pass Options (Recommended)
-| Tier | Price | Position | Why |
+### Subscription & Pass Options (Free → Plus → Pro)
+| Tier | Price | What's Included | Why |
 | :--- | :--- | :--- | :--- |
-| **Free** | \$0 | Acquisition & habit building | Lets players experience `+EV` feedback and refer friends |
-| **Pro Monthly** | **\$9.99 / mo** | Low-friction impulse upgrade | Cheaper than 1 buy-in at \$1/\$2 or a fraction of GTO Wizard |
-| **Pro Annual** | **\$59.99 / yr** (~\$5/mo) | Anchor & LTV maximizer | 50% savings badge drives annual conversion |
-| **Founding Pass (Pilot)** | **\$29 one-time** | 14-day validation offer | Tests real willingness to pay *before* building full backend |
+| **Free** | \$0 | 6-Max Sandbox, Drill #1 (*Calling Station*), HUD Assist, Session Sparklines, 1× 60s Blitz/day, static strategy tips in Mentor | Zero-friction acquisition; proves the `+EV` loop immediately |
+| **StackEdge Plus** | **\$6.99 / mo** (or **\$49.99 / yr**) | **All 20-Hand Leak Drills**, unlimited 60s Blitz, all Table Felt Themes, full Session Detail & Exportable PNG Scorecard | Captures price-sensitive live \$1/\$2 regulars who want drills without AI costs |
+| **StackEdge Pro** | **\$14.99 / mo** (or **\$99.99 / yr**) | Everything in Plus + **Live AI Poker Mentor (LLM hand review)**, **Adaptive Solver Pro Boss Table** (`Kenji`, `Elena`, `Chloe`), deep archetype leak diagnostics | Protects LLM API margins while monetizing serious grinders willing to pay \$15/mo |
+| **Founding Pass (Pilot)** | **\$29 one-time** | 14-day validation offer (locks Plus forever + beta Pro access) | Tests real willingness to pay *before* building billing/backend |
+
+> **AI Mentor API Safety Rule:** Never ship an OpenAI/Gemini API key inside client-side `index.html`. When enabling live AI Poker Mentor for **Pro**, route requests through a **Supabase Edge Function** (or Cloudflare Worker) that verifies the user's Pro subscription + enforces a per-user daily message cap.
+
+### What Else to Do Next (Highest Leverage)
+1. **Supabase Auth + Edge Function Proxy** before turning on live AI Mentor replies for Pro users.
+2. **Stripe Payment Links / RevenueCat** (for Apple Pay, Google Pay, App Store & Play Store IAP) wired behind the existing **Express Wallets (`payment-3`)** modal.
+3. **14-Day Pre-Sale Validation:** Record a 45-second clip of the clean Matte Pro UI, a 20-Hand Drill, and the Session Detail Modal to test \$29 Founding Pass conversion before native store packaging.
 
 ### Virtual Coin Packs (Shop Tab — Cosmetics & Fast Refills)
 | Pack | Coins | Price | Role |
